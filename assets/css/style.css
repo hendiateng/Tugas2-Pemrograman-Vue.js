@@ -1,0 +1,251 @@
+/* ====== Global ====== */
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  background-color: #f5f8fb;
+}
+
+/* Navbar pastel biru */
+.nav-pastel {
+  background: linear-gradient(90deg, #6ec1ff, #4da3ff);
+}
+
+/* Sidebar */
+.sidebar {
+  min-height: calc(100vh - 56px);
+}
+
+.pastel-sidebar {
+  background: #ffffff;
+  border-right: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.pastel-nav .nav-link {
+  border-radius: 999px;
+  color: #4b5c76;
+  font-size: 0.9rem;
+  transition: background-color 0.15s ease, color 0.15s ease,
+              box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.pastel-nav .nav-link:hover {
+  background-color: #e2f0ff;
+  color: #225a9e;
+}
+
+.pastel-nav .nav-link.active {
+  background: linear-gradient(90deg, #6ec1ff, #4da3ff);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(45, 140, 240, 0.4);
+  transform: translateX(2px);
+}
+
+/* Card dashboard tiles */
+.card-menu {
+  position: relative;
+  cursor: pointer;
+  border-radius: 12px;
+  border: none;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+
+  /* kartu lebih besar & isi di tengah */
+  padding: 28px 24px;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  color: #ffffff;
+  box-shadow: 0 10px 25px rgba(15, 76, 129, 0.15);
+}
+
+.card-menu:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.card-menu-icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  transition: transform 0.2s ease;
+}
+
+/* Hover animasi icon */
+.card-menu:hover .card-menu-icon {
+  transform: translateY(-4px) scale(1.05);
+}
+
+.card-menu-title {
+  font-size: 1.05rem;
+  margin-bottom: 0.25rem;
+}
+
+.card-menu-sub {
+  font-size: 0.85rem;
+  margin-bottom: 0;
+}
+
+/* Tooltip info di setiap card dashboard */
+.card-menu-tooltip {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  padding: 2px 9px;
+  font-size: 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #2b6cb0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.card-menu:hover .card-menu-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Variasi warna pastel */
+.card-menu-blue {
+  background: linear-gradient(135deg, #6ec1ff, #4da3ff);
+}
+
+.card-menu-teal {
+  background: linear-gradient(135deg, #4fd1c5, #38b2ac);
+}
+
+.card-menu-purple {
+  background: linear-gradient(135deg, #a78bfa, #7c3aed);
+}
+
+.card-menu-soft {
+  background: #ffffff;
+}
+
+/* Tooltip catatan stok (tabel stok) */
+.tooltip-wrapper,
+.tooltip-wrapper .btn {
+  position: relative;
+}
+
+.ba-tooltip {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 4px;
+  background: #ffffff;
+  border-radius: 0.35rem;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 6px 10px;
+  font-size: 0.75rem;
+  z-index: 1050;
+  max-width: 260px;
+}
+
+/* Modal app-modal */
+.ba-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1060;
+}
+
+.ba-modal {
+  background: #ffffff;
+  padding: 1rem 1.25rem;
+  border-radius: 0.75rem;
+  max-width: 400px;
+  width: 100%;
+}
+
+/* Table & form tweaks */
+.table td,
+.table th {
+  vertical-align: middle;
+}
+
+.form-control,
+.form-select {
+  border-radius: 0.4rem;
+  font-size: 0.85rem;
+}
+
+.text-pastel {
+  color: #2b6cb0;
+}
+
+/* ====== Layout Dashboard / Header / Footer ====== */
+
+/* Bungkus konten dashboard (section v-if="tab==='dashboard'") */
+.dashboard-wrapper {
+  min-height: calc(100vh - 56px); /* 56px = tinggi navbar */
+  padding: 2rem 1.75rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Judul & subjudul dashboard */
+.dashboard-header-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.dashboard-header-sub {
+  font-size: 1rem;
+}
+
+/* Row kartu utama di dashboard: jadi "isi tengah" yang fleksibel */
+.dashboard-row {
+  margin-top: 2rem;
+  flex: 1;
+  align-items: stretch;
+}
+
+/* Footer blok di bawah dashboard, nempel di bawah wrapper */
+.dashboard-footer-block {
+  margin-top: 1.5rem;
+  padding: 0.9rem 1.5rem;
+  border-radius: 1rem;
+  background: #e9f1ff;
+  color: #405072;
+  font-size: 0.9rem;
+  text-align: center;
+  align-self: stretch;
+}
+
+/* Layout flex utama (kalau nanti dipakai) */
+.layout-app {
+  min-height: 100vh;
+}
+
+.app-sidebar {
+  min-height: 100%;
+}
+
+/* ====== Animasi transisi antar tab ====== */
+.fade-tab-enter-active,
+.fade-tab-leave-active {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.fade-tab-enter-from,
+.fade-tab-leave-to {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+/* ====== Sembunyikan menu di navbar atas (kalau masih ada) ====== */
+.navbar .navbar-nav.ms-auto,
+.navbar .navbar-nav.top-menu {
+  display: none !important;
+}

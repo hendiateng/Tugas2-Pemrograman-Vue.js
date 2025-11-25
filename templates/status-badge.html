@@ -1,0 +1,7 @@
+<!-- # Template untuk <status-badge> -->
+<!-- Simpan sebagai templates/status-badge.html -->
+<span>
+  <span v-if="status==='safe'" class="status-safe">Aman</span>
+  <span v-else-if="status==='warn'" class="status-warn">Menipis</span>
+  <span v-else class="status-empty">Kosong</span>
+</span>

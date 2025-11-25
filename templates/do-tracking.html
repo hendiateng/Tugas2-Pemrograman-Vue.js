@@ -1,0 +1,37 @@
+<!-- # Template untuk <ba-do-tracking> -->
+<!-- Simpan sebagai templates/do-tracking.html -->
+<div>
+  <div class="controls">
+    <input v-model="q" placeholder="Cari Nomor DO atau NIM" @keyup.enter="doSearch" @keyup.esc="clearSearch" />
+    <button class="btn" @click="doSearch">Cari</button>
+    <button class="btn" @click="clearSearch">Reset</button>
+  </div>
+
+  <div v-if="resultList.length===0">
+    <p>Tidak ada hasil yang cocok.</p>
+  </div>
+
+  <div v-for="item in resultList" :key="itemKey(item)">
+    <h4>{{ itemKey(item) }} — {{ item[itemKey(item)].nama }} ({{ item[itemKey(item)].nim }})</h4>
+    <p>Status: <strong>{{ item[itemKey(item)].status }}</strong></p>
+    <p>Ekspedisi: {{ item[itemKey(item)].ekspedisi }}</p>
+    <p>Tanggal Kirim: {{ formatTanggal(item[itemKey(item)].tanggalKirim) }}</p>
+    <p>Paket: {{ item[itemKey(item)].paket }} — {{ formatRp(item[itemKey(item)].total) }}</p>
+    <h5>Perjalanan:</h5>
+    <ul>
+      <li v-for="p in item[itemKey(item)].perjalanan" :key="p.waktu">{{ p.waktu }} — {{ p.keterangan }}</li>
+    </ul>
+  </div>
+
+  <hr />
+  <h3>Tambah DO baru</h3>
+  <div class="small-form">
+    <input v-model="new.nim" placeholder="NIM" />
+    <input v-model="new.nama" placeholder="Nama" />
+    <select v-model="new.paket">
+      <option value="">— pilih paket —</option>
+      <option v-for="p in paketList" :key="p.kode" :value="p.kode">{{ p.kode }} — {{ p.nama }}</option>
+    </select>
+    <button class="btn" @click="addDO">Tambah</button>
+  </div>
+</div>

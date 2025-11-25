@@ -1,0 +1,128 @@
+<!-- # Template untuk <ba-stock-table> -->
+<!-- Simpan sebagai templates/stock-table.html -->
+<div>
+  <div class="controls">
+    <div>
+      <label>UT-Daerah:
+        <select v-model="filters.upbjj">
+          <option value="">— Semua —</option>
+          <option v-for="u in upbjjList" :key="u" :value="u">{{ u }}</option>
+        </select>
+      </label>
+    </div>
+
+    <div>
+      <label>Kategori:
+        <select v-model="filters.kategori" :disabled="dependentCategoryList.length===0">
+          <option value="">— Semua —</option>
+          <option v-for="k in dependentCategoryList" :key="k" :value="k">{{ k }}</option>
+        </select>
+      </label>
+    </div>
+
+    <div>
+      <label>Filter stok:
+        <select v-model="filters.stockCondition">
+          <option value="">Semua</option>
+          <option value="belowSafety">qty &lt; safety</option>
+          <option value="zero">qty = 0</option>
+        </select>
+      </label>
+    </div>
+
+    <div>
+      <label>Sort:
+        <select v-model="sortBy">
+          <option value="">(default)</option>
+          <option value="judul">Judul</option>
+          <option value="qty">Stock (qty)</option>
+          <option value="harga">Harga</option>
+        </select>
+      </label>
+    </div>
+
+    <div>
+      <input v-model="searchQuery" placeholder="Cari kode / judul ..." @keyup.enter="focusCreateKode" />
+    </div>
+
+    <div>
+      <button class="btn" @click="resetFilters">Reset</button>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Kode</th>
+        <th>Judul</th>
+        <th>Kategori</th>
+        <th>UT-Daerah</th>
+        <th>Lokasi</th>
+        <th>Harga</th>
+        <th>Qty</th>
+        <th>Safety</th>
+        <th>Status</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr v-for="(item, idx) in filteredAndSorted" :key="item.kode">
+        <td>{{ item.kode }}</td>
+        <td>{{ item.judul }}</td>
+        <td>{{ item.kategori }}</td>
+        <td>{{ item.upbjj }}</td>
+        <td>{{ item.lokasiRak }}</td>
+        <td v-text="formatRp(item.harga)"></td>
+        <td>{{ formatQty(item.qty) }}</td>
+        <td>{{ formatQty(item.safety) }}</td>
+        <td>
+          <status-badge :qty="item.qty" :safety="item.safety"></status-badge>
+          <span class="tooltip">
+            <button class="btn" @mouseenter="showTip(item)" @mouseleave="hideTip(item)">Preview</button>
+            <div v-if="visibleTip===item" class="tip" v-html="item.catatanHTML"></div>
+          </span>
+        </td>
+        <td>
+          <button class="btn" @click="startEdit(idx)">Edit</button>
+          <button class="btn" @click="confirmDelete(idx)">Delete</button>
+        </td>
+      </tr>
+
+      <!-- baris untuk create / edit -->
+      <tr>
+        <td><input ref="createKode" v-model="form.kode" @keyup.enter="saveForm" /></td>
+        <td><input v-model="form.judul" @keyup.enter="saveForm" /></td>
+        <td>
+          <select v-model="form.kategori">
+            <option value="">— pilih —</option>
+            <option v-for="k in kategoriList" :key="k">{{ k }}</option>
+          </select>
+        </td>
+        <td>
+          <select v-model="form.upbjj">
+            <option value="">— pilih —</option>
+            <option v-for="u in upbjjList" :key="u">{{ u }}</option>
+          </select>
+        </td>
+        <td><input v-model="form.lokasiRak" @keyup.enter="saveForm" /></td>
+        <td><input type="number" v-model.number="form.harga" @keyup.enter="saveForm" /></td>
+        <td><input type="number" v-model.number="form.qty" @keyup.enter="saveForm" /></td>
+        <td><input type="number" v-model.number="form.safety" @keyup.enter="saveForm" /></td>
+        <td><input v-model="form.catatanHTML" placeholder="catatanHTML (HTML allowed)" /></td>
+        <td>
+          <button class="btn" @click="saveForm">Simpan</button>
+          <button class="btn" @click="resetForm">Batal</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <app-modal :visible="modalVisible" @close="closeModal">
+    <h3>Konfirmasi Hapus</h3>
+    <p v-if="deleteIdx>-1">Hapus data <strong>{{ stok[deleteIdx].kode }}</strong> - {{ stok[deleteIdx].judul }} ?</p>
+    <div style="text-align:right">
+      <button class="btn" @click="doDelete">Ya, Hapus</button>
+      <button class="btn" @click="closeModal">Batal</button>
+    </div>
+  </app-modal>
+</div>

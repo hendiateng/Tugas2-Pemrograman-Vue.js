@@ -1,0 +1,49 @@
+<!-- # Template untuk <ba-order-form> -->
+<!-- Simpan sebagai templates/order-form.html -->
+<div>
+  <h3>Form Pemesanan Bahan Ajar (Sederhana)</h3>
+  <form @submit.prevent="submitOrder">
+    <div>
+      <label>NIM: <input v-model="form.nim" required /></label>
+    </div>
+    <div>
+      <label>Nama: <input v-model="form.nama" required /></label>
+    </div>
+    <div>
+      <label>UT-Daerah:
+        <select v-model="form.upbjj">
+          <option value="">— pilih —</option>
+          <option v-for="u in upbjjList" :key="u">{{ u }}</option>
+        </select>
+      </label>
+    </div>
+    <div>
+      <label>Paket:
+        <select v-model="form.paket" @change="onSelectPaket">
+          <option value="">— pilih paket —</option>
+          <option v-for="p in paketList" :key="p.kode" :value="p.kode">{{ p.kode }} — {{ p.nama }}</option>
+        </select>
+      </label>
+    </div>
+    <div v-if="selectedPaket">
+      <p>Isi paket:
+        <span v-for="it in selectedPaket.isi" :key="it">{{ it }} </span>
+      </p>
+      <p>Total Harga: <strong v-text="formatRp(selectedPaket.harga)"></strong></p>
+    </div>
+    <div>
+      <label>Ekspedisi:
+        <select v-model="form.ekspedisi">
+          <option value="">— pilih —</option>
+          <option v-for="e in pengirimanList" :key="e.kode" :value="e.kode">{{ e.nama }}</option>
+        </select>
+      </label>
+    </div>
+    <div>
+      <label>Tanggal Kirim: <input type="date" v-model="form.tanggalKirim" /></label>
+    </div>
+    <div>
+      <button class="btn" type="submit">Kirim Pesanan</button>
+    </div>
+  </form>
+</div>

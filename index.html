@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SITTA – Tugas Praktik 3 (Vue.js + Bootstrap)</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Custom style -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+
+<body>
+<div id="app">
+
+  <!-- TOP NAVBAR (biru pastel) -->
+<nav class="navbar navbar-expand-lg navbar-dark nav-pastel sticky-top">
+  <div class="container-fluid">
+
+    <!-- LOGO UT + SITTA UT -->
+    <a class="navbar-brand fw-semibold d-flex align-items-center gap-2" href="#">
+      <img
+        src="assets/logo-ut.png"
+        alt="Logo UT"
+        height="30"
+        class="d-inline-block align-text-top"
+      />
+      <span>SITTA UT</span>
+    </a>
+
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navbarTop"
+            aria-controls="navbarTop" aria-expanded="false"
+            aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarTop">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 small">
+        <li class="nav-item">
+          <a class="nav-link" href="#" @click.prevent="tab='dashboard'">Dashboard</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#" @click.prevent="tab='stok'">Stok</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#" @click.prevent="tab='tracking'">Tracking DO</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#" @click.prevent="tab='order'">Order</a>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</nav>
+
+  <!-- LAYOUT: SIDEBAR + MAIN -->
+  <div class="container-fluid">
+    <div class="row">
+
+      <!-- SIDEBAR -->
+      <nav class="col-md-3 col-lg-2 d-md-block sidebar pastel-sidebar collapse show" id="sidebarMenu">
+        <div class="position-sticky pt-3 sidebar-sticky">
+          <div class="px-3 mb-2">
+            <h6 class="text-uppercase text-muted small mb-0">MENU UTAMA</h6>
+          </div>
+
+          <ul class="nav flex-column nav-pills pastel-nav px-2">
+            <li class="nav-item mb-1">
+              <button
+                class="nav-link w-100 text-start"
+                :class="{ active: tab==='dashboard' }"
+                @click="tab='dashboard'"
+              >
+                🏠 Dashboard
+              </button>
+            </li>
+            <li class="nav-item mb-1">
+              <button
+                class="nav-link w-100 text-start"
+                :class="{ active: tab==='stok' }"
+                @click="tab='stok'"
+              >
+                📚 Stok Bahan Ajar
+              </button>
+            </li>
+            <li class="nav-item mb-1">
+              <button
+                class="nav-link w-100 text-start"
+                :class="{ active: tab==='tracking' }"
+                @click="tab='tracking'"
+              >
+                🚚 Tracking Delivery Order
+              </button>
+            </li>
+            <li class="nav-item mb-1">
+              <button
+                class="nav-link w-100 text-start"
+                :class="{ active: tab==='order' }"
+                @click="tab='order'"
+              >
+                📝 Form Order Bahan Ajar
+              </button>
+            </li>
+          </ul>
+
+          <div class="px-3 mt-4 small text-muted">
+            <div>Hendi 047974341</div>
+            <div>Tugas Praktik 3 – Vue.js</div>
+          </div>
+        </div>
+      </nav>
+
+      <!-- MAIN CONTENT -->
+      <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-3">
+
+        <!-- DASHBOARD TILE -->
+        <section v-if="tab==='dashboard'" class="dashboard-wrapper">
+          <!-- HEADER DASHBOARD -->
+          <div class="text-center mb-4">
+            <h2 class="fw-bold mb-2 text-pastel dashboard-header-title">
+              SELAMAT DATANG DI APLIKASI SITTA
+            </h2>
+            <p class="text-muted mb-0 dashboard-header-sub">
+              Sistem Informasi Tiras dan Transaksi Bahan Ajar Universitas Terbuka
+            </p>
+          </div>
+
+          <!-- 3 KOTAK BESAR -->
+          <div class="row dashboard-row g-4 text-center">
+            <div class="col-md-4 col-sm-6">
+              <div class="card-menu card-menu-blue h-100" @click="tab='stok'">
+                 <div class="card-menu-icon">📚</div>
+                 <h5 class="card-menu-title">Stok Bahan Ajar</h5>
+                 <p class="card-menu-sub"></p>
+                 <div class="card-menu-tooltip">Klik untuk melihat tabel stok.</div>
+              </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6">
+              <div class="card-menu card-menu-teal h-100" @click="tab='tracking'">
+                <div class="card-menu-icon">🚚</div>
+                <h5 class="card-menu-title">Tracking DO</h5>
+                <p class="card-menu-sub"></p>
+                <div class="card-menu-tooltip">Klik untuk melacak status DO.</div>
+              </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6">
+              <div class="card-menu card-menu-purple h-100" @click="tab='order'">
+                 <div class="card-menu-icon">📝</div>
+                 <h5 class="card-menu-title">Order Bahan Ajar</h5>
+                 <p class="card-menu-sub"></p>
+                 <div class="card-menu-tooltip">Klik untuk membuat order baru.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FOOTER BLOK NEMPEL DI BAWAH DASHBOARD -->
+          <div class="dashboard-footer-block">
+            &copy; {{ new Date().getFullYear() }} — Tugas Praktik 3 Framework Vue.js, Universitas Terbuka.
+          </div>
+        </section>
+
+
+        <!-- TAB STOK -->
+        <section v-if="tab==='stok'">
+          <div class="card shadow-sm mb-3">
+            <div class="card-body">
+              <ba-stock-table
+                :stok="data.stok"
+                :upbjj-list="data.upbjjList"
+                :kategori-list="data.kategoriList"
+                @update-stok="handleUpdateStok"
+              ></ba-stock-table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB TRACKING -->
+        <section v-if="tab==='tracking'">
+          <div class="card shadow-sm mb-3">
+            <div class="card-body">
+              <ba-do-tracking
+                :tracking="data.tracking"
+                :paket-list="data.paket"
+                @update-tracking="handleUpdateTracking"
+              ></ba-do-tracking>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB ORDER -->
+        <section v-if="tab==='order'">
+          <div class="card shadow-sm mb-3">
+            <div class="card-body">
+              <ba-order-form
+                :paket-list="data.paket"
+                :upbjj-list="data.upbjjList"
+                :pengiriman-list="data.pengirimanList"
+              ></ba-order-form>
+            </div>
+          </div>
+        </section>
+
+        <footer class="mt-4 small text-muted text-center">
+          
+      </main>
+    </div>
+  </div>
+
+</div>
+
+<!-- ================== TEMPLATES x-TEMPLATE ================== -->
+
+<!-- tpl-stock -->
+<script type="text/x-template" id="tpl-stock">
+  <div>
+    <div class="row g-2 mb-3">
+      <div class="col-md-3">
+        <label class="form-label small mb-1">UT-Daerah</label>
+        <select class="form-select form-select-sm" v-model="filters.upbjj">
+          <option value="">— Semua —</option>
+          <option v-for="u in upbjjList" :key="u" :value="u">{{ u }}</option>
+        </select>
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label small mb-1">Kategori</label>
+        <select class="form-select form-select-sm" v-model="filters.kategori">
+          <option value="">— Semua —</option>
+          <option v-for="k in kategoriList" :key="k" :value="k">{{ k }}</option>
+        </select>
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label small mb-1">Filter stok</label>
+        <select class="form-select form-select-sm" v-model="filters.stockCondition">
+          <option value="">Semua</option>
+          <option value="belowSafety">qty &lt; safety</option>
+          <option value="zero">qty = 0</option>
+        </select>
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label small mb-1">Sort</label>
+        <select class="form-select form-select-sm" v-model="sortBy">
+          <option value="">(default)</option>
+          <option value="judul">Judul</option>
+          <option value="qty">Stock (qty)</option>
+          <option value="harga">Harga</option>
+        </select>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label small mb-1">Pencarian</label>
+        <input class="form-control form-control-sm"
+               v-model="searchQuery"
+               placeholder="Cari kode / judul..."
+               @keyup.enter="focusCreateKode" />
+      </div>
+
+      <div class="col-md-2 d-flex align-items-end">
+        <button class="btn btn-outline-secondary btn-sm w-100" @click="resetFilters">
+          Reset
+        </button>
+      </div>
+    </div>
+
+    <div class="table-responsive small">
+      <table class="table table-striped table-hover align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>Kode</th><th>Judul</th><th>Kategori</th><th>UT-Daerah</th>
+            <th>Lokasi</th><th>Harga</th><th>Qty</th><th>Safety</th><th>Status</th><th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="(item, idx) in filteredAndSorted" :key="item.kode">
+            <td>{{ item.kode }}</td>
+            <td>{{ item.judul }}</td>
+            <td>{{ item.kategori }}</td>
+            <td>{{ item.upbjj }}</td>
+            <td>{{ item.lokasiRak }}</td>
+            <td>{{ formatRp(item.harga) }}</td>
+            <td>{{ formatQty(item.qty) }}</td>
+            <td>{{ formatQty(item.safety) }}</td>
+            <td>
+              <status-badge :qty="item.qty" :safety="item.safety" />
+              <span class="tooltip-wrapper ms-1">
+                <button class="btn btn-sm btn-outline-secondary"
+                        @mouseenter="showTip(item)"
+                        @mouseleave="hideTip">
+                  i
+                </button>
+                <div v-if="visibleTip===item" class="ba-tooltip shadow-sm" v-html="item.catatanHTML"></div>
+              </span>
+            </td>
+            <td>
+              <button class="btn btn-sm btn-outline-primary me-1" @click="startEdit(idx)">Edit</button>
+              <button class="btn btn-sm btn-outline-danger" @click="confirmDelete(idx)">Delete</button>
+            </td>
+          </tr>
+
+          <!-- row create/edit -->
+          <tr class="table-primary">
+            <td><input ref="createKode" class="form-control form-control-sm" v-model="form.kode" @keyup.enter="saveForm" /></td>
+            <td><input class="form-control form-control-sm" v-model="form.judul" @keyup.enter="saveForm" /></td>
+            <td>
+              <select class="form-select form-select-sm" v-model="form.kategori">
+                <option value="">— pilih —</option>
+                <option v-for="k in kategoriList" :key="k">{{ k }}</option>
+              </select>
+            </td>
+            <td>
+              <select class="form-select form-select-sm" v-model="form.upbjj">
+                <option value="">— pilih —</option>
+                <option v-for="u in upbjjList" :key="u">{{ u }}</option>
+              </select>
+            </td>
+            <td><input class="form-control form-control-sm" v-model="form.lokasiRak" @keyup.enter="saveForm" /></td>
+            <td><input class="form-control form-control-sm" type="number" v-model.number="form.harga" @keyup.enter="saveForm" /></td>
+            <td><input class="form-control form-control-sm" type="number" v-model.number="form.qty" @keyup.enter="saveForm" /></td>
+            <td><input class="form-control form-control-sm" type="number" v-model.number="form.safety" @keyup.enter="saveForm" /></td>
+            <td><input class="form-control form-control-sm" v-model="form.catatanHTML" /></td>
+            <td>
+              <button class="btn btn-success btn-sm me-1" @click="saveForm">Simpan</button>
+              <button class="btn btn-outline-secondary btn-sm" @click="resetForm">Batal</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <app-modal :visible="modalVisible" @close="closeModal">
+      <h5 class="mb-3">Konfirmasi Hapus</h5>
+      <p v-if="deleteIdx>-1">
+        Hapus <strong>{{ localStok[deleteIdx].kode }}</strong> — {{ localStok[deleteIdx].judul }} ?
+      </p>
+      <div class="text-end mt-3">
+        <button class="btn btn-danger btn-sm me-2" @click="doDelete">Ya, hapus</button>
+        <button class="btn btn-outline-secondary btn-sm" @click="closeModal">Batal</button>
+      </div>
+    </app-modal>
+  </div>
+</script>
+
+<!-- tpl-do: Tracking Delivery Order -->
+<script type="text/x-template" id="tpl-do">
+  <div class="small">
+    <!-- FORM PENCARIAN -->
+    <div class="row g-2 mb-3">
+      <div class="col-md-6">
+        <label class="form-label small mb-1">Cari No. DO / NIM</label>
+        <input class="form-control form-control-sm"
+               v-model="q"
+               placeholder="Contoh: DO2025-0001 atau 123456789">
+      </div>
+      <div class="col-md-3 d-flex align-items-end">
+        <button class="btn btn-sm btn-primary me-2" @click="doSearch">Cari</button>
+        <button class="btn btn-sm btn-outline-secondary" @click="clearSearch">Reset</button>
+      </div>
+    </div>
+
+    <!-- PESAN SEBELUM CARI -->
+    <div v-if="!hasSearched" class="alert alert-info py-2">
+      Silakan masukkan No. DO / NIM lalu klik <strong>Cari</strong>.
+    </div>
+
+    <!-- HASIL SETELAH CARI -->
+    <template v-else>
+      <div v-if="filteredList.length === 0" class="alert alert-warning py-2">
+        Tidak ada data tracking yang cocok.
+      </div>
+
+      <div v-for="item in filteredList"
+           :key="itemKey(item)"
+           class="card mb-3">
+        <div class="card-body">
+          <h5 class="card-title mb-1">
+            {{ itemKey(item) }} — {{ item[itemKey(item)].nama }}
+          </h5>
+          <p class="mb-1"><strong>NIM:</strong> {{ item[itemKey(item)].nim }}</p>
+          <p class="mb-1"><strong>Status:</strong> {{ item[itemKey(item)].status }}</p>
+          <p class="mb-1"><strong>Ekspedisi:</strong> {{ item[itemKey(item)].ekspedisi }}</p>
+          <p class="mb-1">
+            <strong>Tanggal Kirim:</strong> {{ formatTanggal(item[itemKey(item)].tanggalKirim) }}
+          </p>
+          <p class="mb-1">
+            <strong>Paket:</strong> {{ item[itemKey(item)].paket }}
+          </p>
+
+          <div v-if="item[itemKey(item)].perjalanan && item[itemKey(item)].perjalanan.length"
+               class="mt-2">
+            <strong class="small d-block mb-1">Riwayat Perjalanan:</strong>
+            <ul class="small mb-0">
+              <li v-for="(log, idx) in item[itemKey(item)].perjalanan"
+                  :key="idx">
+                {{ log.waktu }} — {{ log.keterangan }}
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <hr class="my-3">
+
+    <!-- FORM TAMBAH DO BARU -->
+    <h6 class="mb-2">Tambah DO baru</h6>
+    <div class="row g-2 align-items-end">
+      <div class="col-md-3">
+        <label class="form-label small mb-1">NIM</label>
+        <input class="form-control form-control-sm" v-model="newDO.nim">
+      </div>
+      <div class="col-md-3">
+        <label class="form-label small mb-1">Nama</label>
+        <input class="form-control form-control-sm" v-model="newDO.nama">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label small mb-1">Paket</label>
+        <select class="form-select form-select-sm" v-model="newDO.paket">
+          <option value="">— pilih paket —</option>
+          <option v-for="p in paketList"
+                  :key="p.kode"
+                  :value="p.kode">
+            {{ p.kode }} — {{ p.judul || p.nama || p.kode }}
+          </option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <button class="btn btn-sm btn-success w-100" @click="addDO">Tambah DO</button>
+      </div>
+    </div>
+  </div>
+</script>
+
+
+<!-- tpl-order -->
+<script type="text/x-template" id="tpl-order">
+  <div class="small">
+    <form @submit.prevent="submitOrder">
+      <div class="row g-2">
+        <div class="col-md-4">
+          <label class="form-label small">NIM</label>
+          <input class="form-control form-control-sm" v-model="form.nim" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label small">Nama</label>
+          <input class="form-control form-control-sm" v-model="form.nama" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label small">UT-Daerah</label>
+          <select class="form-select form-select-sm" v-model="form.upbjj">
+            <option value="">— pilih —</option>
+            <option v-for="u in upbjjList" :key="u">{{ u }}</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label small">Paket</label>
+          <select class="form-select form-select-sm" v-model="form.paket" @change="onSelectPaket">
+            <option value="">— pilih paket —</option>
+            <option v-for="p in paketList" :key="p.kode" :value="p.kode">
+              {{ p.kode }} — {{ p.nama }}
+            </option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label small">Ekspedisi</label>
+          <select class="form-select form-select-sm" v-model="form.ekspedisi">
+            <option value="">— pilih —</option>
+            <option v-for="e in pengirimanList" :key="e.kode" :value="e.kode">
+              {{ e.nama }}
+            </option>
+          </select>
+        </div>
+        <div class="col-md-6" v-if="selectedPaket">
+          <label class="form-label small">Isi Paket</label>
+          <div class="border rounded p-2">
+            <span v-for="it in selectedPaket.isi" :key="it" class="badge bg-light text-dark me-1">
+              {{ it }}
+            </span>
+          </div>
+        </div>
+        <div class="col-md-3" v-if="selectedPaket">
+          <label class="form-label small">Total Harga</label>
+          <div class="form-control form-control-sm bg-light">
+            {{ formatRp(selectedPaket.harga) }}
+          </div>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small">Tanggal Kirim</label>
+          <input type="date" class="form-control form-control-sm" v-model="form.tanggalKirim">
+        </div>
+        <div class="col-12 text-end mt-3">
+          <button class="btn btn-success btn-sm" type="submit">Kirim Pesanan</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</script>
+
+<!-- tpl-status -->
+<script type="text/x-template" id="tpl-status">
+  <span>
+    <span v-if="status==='safe'" class="badge bg-success">Aman</span>
+    <span v-else-if="status==='warn'" class="badge bg-warning text-dark">Menipis</span>
+    <span v-else class="badge bg-danger">Kosong</span>
+  </span>
+</script>
+
+<!-- tpl-modal -->
+<script type="text/x-template" id="tpl-modal">
+  <div v-if="visible" class="ba-modal-backdrop">
+    <div class="ba-modal box shadow-lg rounded">
+      <slot></slot>
+    </div>
+  </div>
+</script>
+
+<!-- ========================================================== -->
+
+<!-- Bootstrap Bundle JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Vue -->
+<script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+
+<!-- Service & Components (pakai ?v= untuk paksa refresh cache) -->
+<script src="js/services/api.js?v=1"></script>
+<script src="js/components/status-badge.js?v=1"></script>
+<script src="js/components/app-modal.js?v=1"></script>
+<script src="js/components/stock-table.js?v=1"></script>
+<script src="js/components/do-tracking.js?v=3"></script>
+<script src="js/components/order-form.js?v=1"></script>
+
+<!-- Root Vue App -->
+<script src="js/app.js?v=1"></script>
+
+</body>
+</html>
